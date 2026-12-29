@@ -26,9 +26,9 @@ MUSIC = CAPTURES / "audio" / "music_shaonian.wav"
 W, H = 1920, 1080
 FPS = 24
 DUR = 30.0
-# 对齐《少年 你的剑太重了》20–50s 段实测强起音：2.091 / 6.293 / 10.581 / 13.547
-# 加速建造（白模 2.091–7.605、材质灯光 7.605–13.547），把省下的 10.5s 全给真实推进渲染
-CUTS = [0.000, 1.152, 2.091, 3.547, 5.000, 6.293, 7.605, 10.581, 13.547, 30.000]
+# 对齐《少年 你的剑太重了》20–50s 段实测强起音：1.152 / 4.309 / 5.088 / 6.293 / 7.605 / 8.277 / 10.581 / 13.547 / 18.827
+# 标题预览停留 3.16s；白模建造压缩至 3.97s；实体材质/灯光渲染放宽至 10.55s；最后 11.17s 真实推进镜头
+CUTS = [0.000, 1.152, 4.309, 5.088, 6.293, 7.605, 8.277, 13.547, 18.827, 30.000]
 # 6 个编辑器建设阶段的时间区间
 STAGE_CUTS = list(zip(CUTS[2:8], CUTS[3:9]))
 
@@ -365,7 +365,7 @@ def draw_cursors(canvas, tracks, t):
 
 
 def title_page(t, A, u):
-    """1.152–2.091 黑底大标题页。"""
+    """1.152–4.309 黑底大标题页，右侧成品窗缓慢推进展示真实渲染。"""
     canvas = Image.new("RGB", (W, H), (6, 7, 9))
     d = ImageDraw.Draw(canvas)
     topbar(d)
@@ -379,7 +379,7 @@ def title_page(t, A, u):
     d.text((24, 520), "听雪钟谷", font=f(64, True), fill=WHITE)
     d.text((24, 760), "钟谷 · 三维场景演绎", font=f(30, True), fill=WHITE)
     d.text((24, 820), "界面与多光标为操作预演", font=f(24), fill=GREY)
-    shot = cover(A["tail"][45], (552, 92, 1888, 930))
+    shot = cover(seq(A["tail"][:100], u * 0.85, ease_out=0.25), (552, 92, 1888, 930))
     canvas.paste(shot, (552, 92))
     d = ImageDraw.Draw(canvas)
     d.rectangle([552, 92, 1888, 930], outline=(70, 76, 86), width=2)
@@ -402,10 +402,14 @@ def viewport_frame(seg, A, u):
         if u < 0.45:
             return wipe(A["z05_temples"], A["z06_ascent"], u / 0.45)
         return wipe(A["z06_ascent"], A["z09_all_clay"], (u - 0.45) / 0.55)
-    if seg == 6:      # SURFACE DETAIL：编钟白模 → 铜锈与雪
-        return wipe(A["bells_clay"], A["bells_final"], u)
-    # LIGHT DIRECTION：倒钟白模 → 侧逆光成品
-    return wipe(A["fallen_clay"], seq(A["fallen_shot"], u), u)
+    if seg == 6:      # SURFACE DETAIL：编钟白模 → 铜锈与雪，显影后继续真实镜头推进
+        if u < 0.35:
+            return wipe(A["bells_clay"], A["bells_final"], u / 0.35)
+        return seq(A["bells_shot"], (u - 0.35) / 0.65, ease_out=0.25)
+    # LIGHT DIRECTION：倒钟白模 → 侧逆光成品，显影后继续真实镜头推进
+    if u < 0.35:
+        return wipe(A["fallen_clay"], seq(A["fallen_shot"], u), u / 0.35)
+    return seq(A["fallen_shot"], (u - 0.35) / 0.65, ease_out=0.25)
 
 
 def frame_at(t, A, tracks):
@@ -452,7 +456,7 @@ def main():
     if arg.stills:
         out = FILM / "_named_preview"
         out.mkdir(exist_ok=True)
-        for t in (0.6, 2.6, 4.2, 5.6, 7.2, 9.0, 11.5, 14.0, 16.4, 19.4, 22.0, 24.6, 26.5, 29.2):
+        for t in (0.6, 2.0, 3.8, 4.7, 5.6, 7.0, 8.5, 10.9, 13.0, 14.5, 17.2, 19.5, 22.0, 25.0, 29.2):
             frame_at(t, A, tracks).save(out / ("t_%04.1f.png" % t))
         print("STILLS_OK", out)
         return
