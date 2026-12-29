@@ -1,0 +1,15 @@
+probe registered
+total actors=866
+CAM CAM_01_Valley  loc=(0.0,0.0,800.0) rot=(0.0,0.0,0.0)
+CAM CAM_02_Bronze  loc=(1154.0,-197.0,810.0) rot=(1.8,-24.4,0.0)
+CAM CAM_03_Fallen  loc=(3900.0,13.0,940.0) rot=(-9.5,9.6,0.0)
+SEQ LS_ListeningToSnow  playback=288
+  BIND CAM_02_Bronze  cls=<Object '/Script/Engine.CameraActor' (0x00007FF38AA5EDB0) Class 'Class'>
+  BIND CAM_01_Valley  cls=<Object '/Script/Engine.CameraActor' (0x00007FF38AA5EDB0) Class 'Class'>
+  BIND CAM_03_Fallen  cls=<Object '/Script/Engine.CameraActor' (0x00007FF38AA5EDB0) Class 'Class'>
+ERR Traceback (most recent call last):
+  File "E:/UE5/Projects/SnowBellValley/Film/ue_probe_themes.py", line 36, in tick
+    for tr in seq.get_master_tracks():
+              ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'LevelSequence' object has no attribute 'get_master_tracks'. Did you mean: 'get_marked_frames'?
+

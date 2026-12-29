@@ -1,0 +1,41 @@
+registered
+init meshes=846 cam=<Object '/Game/Valley/Maps/L_SnowBellValley.L_SnowBellValley:PersistentLevel.CameraActor_0' (0x0000024A927FC400) Class 'CameraActor'> lights=3
+folder 05_Crag                        380
+folder 07_Canyon                      226
+folder 03_Relic                       100
+folder 06_Ascent                      53
+folder 04_Snow                        30
+folder 08_Temples                     18
+folder 02_Bells/East                  9
+folder 02_Bells/West                  7
+folder 02_Bells/WestEcho              6
+folder 01_Crossing                    5
+folder 02_Bells/HorizonL              5
+folder 02_Bells/HorizonR              5
+folder 10_Flurries                    1
+folder 11_Sky                         1
+apply z00_void mode=clay visible=1
+shot ok z00_void size=784595
+apply z01_canyon mode=clay visible=227
+shot ok z01_canyon size=1502024
+apply z02_snow mode=clay visible=257
+shot ok z02_snow size=1654679
+apply z03_crag mode=clay visible=637
+shot ok z03_crag size=1691998
+apply z04_relic mode=clay visible=737
+shot ok z04_relic size=1715210
+apply z05_temples mode=clay visible=755
+shot ok z05_temples size=1762709
+apply z06_ascent mode=clay visible=808
+shot ok z06_ascent size=1793376
+apply z07_bells_near mode=clay visible=824
+shot ok z07_bells_near size=2092109
+apply z08_bells_far mode=clay visible=840
+shot ok z08_bells_far size=2141417
+apply z09_all_clay mode=clay visible=846
+shot ok z09_all_clay size=2108589
+apply z10_material mode=material visible=846
+shot ok z10_material size=2186644
+apply z11_final mode=final visible=846
+shot ok z11_final size=2088383
+restored original state

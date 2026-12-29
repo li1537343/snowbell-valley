@@ -1,0 +1,31 @@
+registered
+init meshes=846 cams=['CAM_01_Valley', 'CAM_02_Bronze', 'CAM_03_Fallen'] lights=3
+apply t01_canyon_clay mode=clay cam=CAM_01_Valley visible=227
+shot ok t01_canyon_clay size=1502441
+apply t01_canyon_final mode=final cam=CAM_01_Valley visible=227
+shot ok t01_canyon_final size=1708106
+apply t02_snow_crag_clay mode=clay cam=CAM_01_Valley visible=637
+shot ok t02_snow_crag_clay size=1678408
+apply t02_snow_crag_final mode=final cam=CAM_01_Valley visible=637
+shot ok t02_snow_crag_final size=1866169
+apply t03_relic_temples_clay mode=clay cam=CAM_01_Valley visible=755
+shot ok t03_relic_temples_clay size=1753407
+apply t03_relic_temples_final mode=final cam=CAM_01_Valley visible=755
+shot ok t03_relic_temples_final size=1926797
+apply t04_ascent_clay mode=clay cam=CAM_01_Valley visible=808
+shot ok t04_ascent_clay size=1784768
+apply t04_ascent_final mode=final cam=CAM_01_Valley visible=808
+shot ok t04_ascent_final size=1939833
+apply t05_bells_clay mode=clay cam=CAM_02_Bronze visible=722
+shot ok t05_bells_clay size=1868652
+apply t05_bells_final mode=final cam=CAM_02_Bronze visible=722
+shot ok t05_bells_final size=1874402
+apply t06_fallen_clay mode=clay cam=CAM_03_Fallen visible=846
+shot ok t06_fallen_clay size=2191676
+apply t06_fallen_final mode=final cam=CAM_03_Fallen visible=846
+shot ok t06_fallen_final size=2267805
+apply t07_whole_clay mode=clay cam=CAM_01_Valley visible=846
+shot ok t07_whole_clay size=2109012
+apply t07_whole_final mode=final cam=CAM_01_Valley visible=846
+shot ok t07_whole_final size=2088520
+restored original state
